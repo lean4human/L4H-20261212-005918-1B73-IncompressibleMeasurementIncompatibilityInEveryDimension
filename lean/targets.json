@@ -9,5 +9,40 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-005918-1B73-IncompressibleMeasurementIncompatibilityInEveryDimension",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of integers $d,n$ with $2\\le n<d$, does there exist a finite family $M=\\{M_{a\\mid x}\\}_{x\\in X,\\,a\\in\\Omega_x}$ of POVMs on $\\mathbb C^d$ that is incompatible on $\\mathbb C^d$ but is jointly measurable after compression to every $n$-dimensional subspace? Equivalently, require that\n$$\n\\{V^\\dagger M_{a\\mid x}V\\}_{x\\in X,\\,a\\in\\Omega_x}\n$$\nbe jointly measurable on $\\mathbb C^n$ for every linear isometry $V:\\mathbb C^n\\to\\mathbb C^d$. The family may depend on the pair of dimensions, and the parent POVM for the compressed family may depend on the isometry.",
+          "title": "Can incompatible quantum measurements become compatible in all subspaces of any prescribed smaller dimension?",
+          "value": "The question asks whether incompatibility on the full space can disappear under every compression to a prescribed lower dimension, for every admissible pair of dimensions."
+        },
+        "zh": {
+          "statement": "对每一对满足 $2\\le n<d$ 的整数 $d,n$，是否存在 $\\mathbb C^d$ 上的有限 POVM 族 $M=\\{M_{a\\mid x}\\}_{x\\in X,\\,a\\in\\Omega_x}$，使它在 $\\mathbb C^d$ 上不相容，而压缩到每个 $n$ 维子空间后都可联合测量？等价地，要求对每个线性等距嵌入 $V:\\mathbb C^n\\to\\mathbb C^d$，\n$$\n\\{V^\\dagger M_{a\\mid x}V\\}_{x\\in X,\\,a\\in\\Omega_x}\n$$\n在 $\\mathbb C^n$ 上可联合测量。测量族可以依赖于维数对，压缩后的母 POVM 可以依赖于所选的等距嵌入。",
+          "title": "任意给定较低维数时，能否使不相容的量子测量在该维所有子空间中相容？",
+          "value": "本题考察对任意允许的维数对，整个空间上的测量不相容性是否可能在每一次指定维数的子空间压缩后消失。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Roope Uola",
+          "Tristan Kraft",
+          "Sébastien Designolle",
+          "Nikolai Miklin",
+          "Armin Tavakoli",
+          "Juha-Pekka Pellonpää",
+          "Otfried Gühne",
+          "Nicolas Brunner"
+        ],
+        "locator": "Page eight, Section Six, second paragraph of the Conclusions, beginning In particular we have shown.",
+        "path": "README.md",
+        "prior_credit": "Uola and coauthors posed the general question in the Conclusions and established the qutrit-to-qubit case in Section Three, subsection A, and Observation One of Appendix A.",
+        "revision": "78344825b78e3eb21e1d71abf090d744164e4f1b",
+        "sha256": "ba30d0b3dd360f29b193e3145206826f4ad21f13519329ec202f4b4ae1bbd622"
+      },
+      "state": "preparing",
+      "target_digest": "8da22df97cd80b98db8e015bb9b45535a8757842d378279aba3480833b39c790"
+    }
+  }
 }
