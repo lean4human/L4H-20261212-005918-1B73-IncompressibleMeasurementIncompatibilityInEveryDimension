@@ -24,6 +24,30 @@
           "value": "本题考察对任意允许的维数对，整个空间上的测量不相容性是否可能在每一次指定维数的子空间压缩后消失。"
         }
       },
+      "review": {
+        "boundary_cases": "The smallest permitted pair is dimension three and dimension two. The source range excludes one dimensional outputs and equal dimensions. Positivity and normalization prevent empty outcomes in positive dimension.",
+        "correspondence": {
+          "conclusion": "For every admissible pair, there is one incompatible family on the full space. Its compression to every subspace of the prescribed dimension has a parent POVM.",
+          "correspondence": "For the reference coordinate inclusion, the paper’s projected unitary conjugation restricted to the coordinate subspace is the adjoint sandwich for the corresponding isometry. All isometries arise by extending orthonormal columns to a unitary.",
+          "definitions": "The POVMs are positive semidefinite matrices summing to the identity. Joint measurability is having a parent POVM on lists of outcomes with the prescribed marginals. Compression is restriction to a subspace in orthonormal coordinates.",
+          "hypotheses": "The output dimension is at least two and strictly smaller than the ambient dimension. Each setting in the finite family has a finite outcome set and normalized positive effects.",
+          "reviewer": "site-review-z5apnxq5lONLuT3StybaNzVtCYyD8Xr2znEA4z2LvIc",
+          "scope": "The frozen proposition is the affirmative existence claim in the second Conclusions paragraph. The authors give the case from dimension three to dimension two and ask for the full range.",
+          "source_statement": "The second paragraph of the Conclusions on page eight asks for examples of incompressible incompatibility for every pair of admissible dimensions."
+        },
+        "dependencies": "The comparison uses Section Two and Equation One for joint measurability, Section Three and Equation Three for compression, and Observation One for the partial example. The Lean proposition imports Mathlib and defines its predicates locally.",
+        "domains": "Natural dimensions, finite measurement settings, finite outcome sets depending on the setting, and square effect matrices over the complex numbers. Rectangular complex matrices with orthonormal columns describe the embeddings.",
+        "evidence": {
+          "audit_sha256": "e97f3ed0f71cde698c6c7fc3b07ab2406207f50ccc568e9092f13369f3a7327c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "675d628fc00b678130991896d4457bcb10adf86d19fbf0403e198ebce37201e1"
+        },
+        "nonvacuity": "An inclusion isometry exists for each permitted pair. Empty families are jointly measurable and fail the ambient incompatibility requirement. The source constructs a concrete witness for the smallest pair.",
+        "preparer": "site-publication-78344825b78e3eb21e1d71abf090d744164e4f1b",
+        "reviewer": "site-review-z5apnxq5lONLuT3StybaNzVtCYyD8Xr2znEA4z2LvIc",
+        "source_sha256": "ba30d0b3dd360f29b193e3145206826f4ad21f13519329ec202f4b4ae1bbd622",
+        "target_digest": "8da22df97cd80b98db8e015bb9b45535a8757842d378279aba3480833b39c790"
+      },
       "source": {
         "authors": [
           "Roope Uola",
@@ -41,7 +65,7 @@
         "revision": "78344825b78e3eb21e1d71abf090d744164e4f1b",
         "sha256": "ba30d0b3dd360f29b193e3145206826f4ad21f13519329ec202f4b4ae1bbd622"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8da22df97cd80b98db8e015bb9b45535a8757842d378279aba3480833b39c790"
     }
   }

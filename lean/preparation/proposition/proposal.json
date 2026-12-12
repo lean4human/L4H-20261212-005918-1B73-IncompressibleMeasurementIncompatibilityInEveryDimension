@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of integers $d,n$ with $2\\le n<d$,",
+      "id": "dimension-pair",
+      "lean_fragment": "exact ∀ d n : ℕ, 2 ≤ n → n < d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $X$ be the finite set of measurement settings and $\\Omega_x$ the finite outcome set for setting $x$.",
+      "id": "finite-indexing",
+      "lean_fragment": "∃ (s : ℕ) (outcomes : Fin s → ℕ)\n      (M : (x : Fin s) → Fin (outcomes x) → SquareMatrix d),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A POVM on $\\mathbb C^k$ is a family of positive semidefinite effects with sum $I_k$.",
+      "id": "setting-povm",
+      "lean_fragment": "let IsPOVM (k : ℕ) (ι : Type) [Fintype ι] (effects : ι → SquareMatrix k) : Prop :=\n    (∀ a, Matrix.PosSemidef (effects a)) ∧ (∑ a, effects a) = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A family $E=\\{E_{a\\mid x}\\}$ on $\\mathbb C^k$ is jointly measurable if it admits a parent POVM $\\{G_\\lambda\\}_{\\lambda\\in\\prod_{x\\in X}\\Omega_x}$ on $\\mathbb C^k$ with\n$$\nE_{a\\mid x}=\\sum_{\\lambda:\\,\\lambda_x=a}G_\\lambda\n\\qquad\\text{for every }x\\in X,\\ a\\in\\Omega_x.\n$$",
+      "id": "parent-and-marginals",
+      "lean_fragment": "let JointlyMeasurable (k s : ℕ) (outcomes : Fin s → ℕ)\n      (M : (x : Fin s) → Fin (outcomes x) → SquareMatrix k) : Prop :=\n    ∃ G : ((x : Fin s) → Fin (outcomes x)) → SquareMatrix k,\n      IsPOVM k ((x : Fin s) → Fin (outcomes x)) G ∧\n        ∀ (x : Fin s) (b : Fin (outcomes x)),\n          (∑ a with a x = b, G a) = M x b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Incompatibility means that no such parent exists.",
+      "id": "full-space-incompatibility",
+      "lean_fragment": "¬ JointlyMeasurable d s outcomes M",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, require that\n$$\n\\{V^\\dagger M_{a\\mid x}V\\}_{x\\in X,\\,a\\in\\Omega_x}\n$$\nbe jointly measurable on $\\mathbb C^n$ for every linear isometry $V:\\mathbb C^n\\to\\mathbb C^d$. The family may depend on the pair of dimensions, and the parent POVM for the compressed family may depend on the isometry.",
+      "id": "universal-isometric-compression",
+      "lean_fragment": "∀ V : Matrix (Fin d) (Fin n) ℂ, V.conjTranspose * V = 1 →\n          JointlyMeasurable n s outcomes (fun x b => V.conjTranspose * M x b * V)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-78344825b78e3eb21e1d71abf090d744164e4f1b",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement specifies a finite family for each admissible pair of dimensions. It requires incompatibility on the full space and a joint measurement for the compressed family in every subspace of the prescribed dimension.",
+      "credit": "Roope Uola, Tristan Kraft, Sébastien Designolle, Nikolai Miklin, Armin Tavakoli, Juha-Pekka Pellonpää, Otfried Gühne and Nicolas Brunner posed the general question. Their paper constructs a family on a three dimensional space whose measurements become compatible in every two dimensional subspace.",
+      "motivation": "Quantum measurements can be incompatible on the full space and still admit a joint measurement in every subspace of a given smaller dimension. The authors ask whether this behavior is possible for each pair of dimensions in their range.",
+      "statement": "For every pair of integers $d,n$ with $2\\le n<d$, does there exist a finite family $M=\\{M_{a\\mid x}\\}_{x\\in X,\\,a\\in\\Omega_x}$ of POVMs on $\\mathbb C^d$ that is incompatible on $\\mathbb C^d$ but is jointly measurable after compression to every $n$-dimensional subspace? Equivalently, require that\n$$\n\\{V^\\dagger M_{a\\mid x}V\\}_{x\\in X,\\,a\\in\\Omega_x}\n$$\nbe jointly measurable on $\\mathbb C^n$ for every linear isometry $V:\\mathbb C^n\\to\\mathbb C^d$. The family may depend on the pair of dimensions, and the parent POVM for the compressed family may depend on the isometry.",
+      "title": "Can incompatible quantum measurements become compatible in all subspaces of any prescribed smaller dimension?"
+    },
+    "zh": {
+      "contribution": "形式化陈述要求每一对允许的维数都存在一族有限的量子测量。这族测量在整个空间中不相容，在每个指定维数的子空间中压缩后都存在母测量。",
+      "credit": "鲁佩·乌奥拉及其七位合作者提出了这个一般性问题。他们在论文中构造了一族三维空间上的测量，证明它在每个二维子空间中压缩后都变得相容。",
+      "motivation": "量子测量在整个空间中可能不相容，在每个指定维数的低维子空间中却都可以联合测量。作者询问这种现象能否在每一对允许的维数中出现。",
+      "statement": "对每一对满足 $2\\le n<d$ 的整数 $d,n$，是否存在 $\\mathbb C^d$ 上的有限 POVM 族 $M=\\{M_{a\\mid x}\\}_{x\\in X,\\,a\\in\\Omega_x}$，使它在 $\\mathbb C^d$ 上不相容，而压缩到每个 $n$ 维子空间后都可联合测量？等价地，要求对每个线性等距嵌入 $V:\\mathbb C^n\\to\\mathbb C^d$，\n$$\n\\{V^\\dagger M_{a\\mid x}V\\}_{x\\in X,\\,a\\in\\Omega_x}\n$$\n在 $\\mathbb C^n$ 上可联合测量。测量族可以依赖于维数对，压缩后的母 POVM 可以依赖于所选的等距嵌入。",
+      "title": "任意给定较低维数时，能否使不相容的量子测量在该维所有子空间中相容？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-005918-1B73-IncompressibleMeasurementIncompatibilityInEveryDimension",
+  "review_scope": {
+    "boundary_cases": "The smallest permitted pair is dimension three and dimension two. The source range excludes one dimensional outputs and equal dimensions. Positivity and normalization prevent empty outcomes in positive dimension.",
+    "correspondence": {
+      "conclusion": "For every admissible pair, there is one incompatible family on the full space. Its compression to every subspace of the prescribed dimension has a parent POVM.",
+      "correspondence": "For the reference coordinate inclusion, the paper’s projected unitary conjugation restricted to the coordinate subspace is the adjoint sandwich for the corresponding isometry. All isometries arise by extending orthonormal columns to a unitary.",
+      "definitions": "The POVMs are positive semidefinite matrices summing to the identity. Joint measurability is having a parent POVM on lists of outcomes with the prescribed marginals. Compression is restriction to a subspace in orthonormal coordinates.",
+      "hypotheses": "The output dimension is at least two and strictly smaller than the ambient dimension. Each setting in the finite family has a finite outcome set and normalized positive effects.",
+      "reviewer": "site-review-z5apnxq5lONLuT3StybaNzVtCYyD8Xr2znEA4z2LvIc",
+      "scope": "The frozen proposition is the affirmative existence claim in the second Conclusions paragraph. The authors give the case from dimension three to dimension two and ask for the full range.",
+      "source_statement": "The second paragraph of the Conclusions on page eight asks for examples of incompressible incompatibility for every pair of admissible dimensions."
+    },
+    "dependencies": "The comparison uses Section Two and Equation One for joint measurability, Section Three and Equation Three for compression, and Observation One for the partial example. The Lean proposition imports Mathlib and defines its predicates locally.",
+    "domains": "Natural dimensions, finite measurement settings, finite outcome sets depending on the setting, and square effect matrices over the complex numbers. Rectangular complex matrices with orthonormal columns describe the embeddings.",
+    "nonvacuity": "An inclusion isometry exists for each permitted pair. Empty families are jointly measurable and fail the ambient incompatibility requirement. The source constructs a concrete witness for the smallest pair.",
+    "preparer": "site-publication-78344825b78e3eb21e1d71abf090d744164e4f1b",
+    "reviewer": "site-review-z5apnxq5lONLuT3StybaNzVtCYyD8Xr2znEA4z2LvIc",
+    "source_sha256": "ba30d0b3dd360f29b193e3145206826f4ad21f13519329ec202f4b4ae1bbd622",
+    "target_digest": "8da22df97cd80b98db8e015bb9b45535a8757842d378279aba3480833b39c790"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roope Uola",
+      "Tristan Kraft",
+      "Sébastien Designolle",
+      "Nikolai Miklin",
+      "Armin Tavakoli",
+      "Juha-Pekka Pellonpää",
+      "Otfried Gühne",
+      "Nicolas Brunner"
+    ],
+    "locator": "Page eight, Section Six, second paragraph of the Conclusions, beginning In particular we have shown.",
+    "path": "README.md",
+    "prior_credit": "Uola and coauthors posed the general question in the Conclusions and established the qutrit-to-qubit case in Section Three, subsection A, and Observation One of Appendix A.",
+    "revision": "78344825b78e3eb21e1d71abf090d744164e4f1b",
+    "sha256": "ba30d0b3dd360f29b193e3145206826f4ad21f13519329ec202f4b4ae1bbd622"
+  },
+  "source_digest": "ba30d0b3dd360f29b193e3145206826f4ad21f13519329ec202f4b4ae1bbd622",
+  "sources": {
+    "README.md": {
+      "sha256": "ba30d0b3dd360f29b193e3145206826f4ad21f13519329ec202f4b4ae1bbd622"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\n\ndef wishpool_target_prop : Prop := by\n  classical\n  let SquareMatrix (k : ℕ) := Matrix (Fin k) (Fin k) ℂ\n  let IsPOVM (k : ℕ) (ι : Type) [Fintype ι] (effects : ι → SquareMatrix k) : Prop :=\n    (∀ a, Matrix.PosSemidef (effects a)) ∧ (∑ a, effects a) = 1\n  let JointlyMeasurable (k s : ℕ) (outcomes : Fin s → ℕ)\n      (M : (x : Fin s) → Fin (outcomes x) → SquareMatrix k) : Prop :=\n    ∃ G : ((x : Fin s) → Fin (outcomes x)) → SquareMatrix k,\n      IsPOVM k ((x : Fin s) → Fin (outcomes x)) G ∧\n        ∀ (x : Fin s) (b : Fin (outcomes x)),\n          (∑ a with a x = b, G a) = M x b\n  exact ∀ d n : ℕ, 2 ≤ n → n < d →\n    ∃ (s : ℕ) (outcomes : Fin s → ℕ)\n      (M : (x : Fin s) → Fin (outcomes x) → SquareMatrix d),\n      (∀ x, IsPOVM d (Fin (outcomes x)) (M x)) ∧\n        ¬ JointlyMeasurable d s outcomes M ∧\n        ∀ V : Matrix (Fin d) (Fin n) ℂ, V.conjTranspose * V = 1 →\n          JointlyMeasurable n s outcomes (fun x b => V.conjTranspose * M x b * V)\n",
+    "state": "preparing",
+    "target_digest": "8da22df97cd80b98db8e015bb9b45535a8757842d378279aba3480833b39c790"
+  },
+  "target_id": "proposition"
+}
