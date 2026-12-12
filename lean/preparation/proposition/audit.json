@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest pair is ambient dimension three and output dimension two. Equal dimensions and one dimensional outputs lie outside the paper’s range.",
+      "clause": "dimension-pair",
+      "conclusion": "The question ranges over each admissible dimension pair and asks for a witness at that pair.",
+      "definitions": "Natural dimensions cover all integers in the allowed range because the output dimension is at least two and the input dimension is larger.",
+      "dependencies": "The dimension bounds use ordinary order on natural numbers and need no geometric side assumptions.",
+      "hypotheses": "The paper gives the lower bound on the output dimension in Section Three and uses a strict decrease of dimension.",
+      "nonvacuity": "The dimension assumptions are satisfiable and include the pair explicitly constructed in Appendix A.",
+      "quantifiers": "The two dimensions are universally quantified before choosing measurements.",
+      "scope_and_credit": "Section Six, second paragraph, asks the general question. Section Three specifies which dimensions are under consideration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A setting with zero outcomes cannot meet normalization in positive dimension. With zero settings the family has a parent and fails the incompatibility condition.",
+      "clause": "finite-indexing",
+      "conclusion": "The existentially chosen matrices give one family with a common ambient space and dependent outcome labels.",
+      "definitions": "A finite setting set is represented by its cardinality. Each setting then has its own finite outcome type, represented by the corresponding cardinality.",
+      "dependencies": "Finite sets can be relabeled by their cardinalities, with the same relabeling on parent outcomes and marginals.",
+      "hypotheses": "The finite effect families have the outcome labels used in the finite marginal sum of the paper.",
+      "nonvacuity": "Finite indexing permits the finitely many settings and outcomes used in Appendix A. The all-compressions condition tests this same chosen family.",
+      "quantifiers": "The number of settings, the outcome sizes and the corresponding matrices are existential witnesses for each pair of dimensions.",
+      "scope_and_credit": "Section Two supplies the setting and outcome convention. The finite witness is the assemblage in the general question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero effects are allowed. An empty outcome set at positive dimension has zero sum and fails the identity condition.",
+      "clause": "setting-povm",
+      "conclusion": "For each setting the effects are positive semidefinite and sum to the identity, as required in the preliminaries.",
+      "definitions": "The matrices are complex and square in the given dimension. Positivity includes the Hermitian condition and the matrix identity acts on that dimension.",
+      "dependencies": "The predicate uses positive semidefiniteness, finite matrix sums and the identity from Mathlib.",
+      "hypotheses": "The witness uses the POVM predicate at every setting. The same definition constrains every proposed parent POVM.",
+      "nonvacuity": "A measurement with a sole identity effect is a normalized POVM, while the separate incompatibility conjunct rules out trivial compatible witnesses.",
+      "quantifiers": "Every effect is tested for positive semidefiniteness, and a single normalization sum is evaluated over all outcomes of each setting.",
+      "scope_and_credit": "The paper’s preliminaries define POVMs immediately before defining compatibility in Equation One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the setting type is empty, the product of outcome sets has one empty list and admits the identity effect as a parent.",
+      "clause": "parent-and-marginals",
+      "conclusion": "The sum over lists whose chosen coordinate has the specified value equals the corresponding effect. Equation One puts that effect on the left of the equality.",
+      "definitions": "The parent outcomes are complete outcome lists. The Lean dependent functions index exactly those lists.",
+      "dependencies": "Finite product indexing makes each filtered sum finite. It implements summation over all coordinates other than the fixed coordinate.",
+      "hypotheses": "The parent POVM is normalized and positive semidefinite in the same dimension as the effects it marginalizes.",
+      "nonvacuity": "For one setting the measurement itself supplies the parent after relabeling. The definition can also test incompatible families with several settings.",
+      "quantifiers": "A parent is existentially quantified, and its marginal equality must hold for every setting and every outcome of that setting.",
+      "scope_and_credit": "Equation One and its immediately preceding paragraph define joint measurability for this question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An already compatible family and an empty family both fail the incompatibility conjunct.",
+      "clause": "full-space-incompatibility",
+      "conclusion": "The ambient family is genuinely incompatible, even though all its compressed families must have parents.",
+      "definitions": "Incompatibility is the absence of a positive normalized parent with the required marginals for the whole family.",
+      "dependencies": "This clause uses only joint measurability at the original dimension and the logical negation of that predicate.",
+      "hypotheses": "All settings of the chosen family must first be POVMs in the ambient dimension.",
+      "nonvacuity": "Appendix A proves an ambient incompatible example in dimension three, so incompatibility has concrete meaning in the smallest dimension covered.",
+      "quantifiers": "The negated existence of a parent applies to the single family chosen for the dimension pair in the full ambient space.",
+      "scope_and_credit": "Section Three starts with incompatible measurements. Section Six asks for examples of the incompressible type.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unitary extension argument covers every prescribed subspace and every orthonormal coordinate choice, including the codimension one case.",
+      "clause": "universal-isometric-compression",
+      "conclusion": "Every output family at the prescribed dimension is jointly measurable, with its parent allowed to depend on the isometry.",
+      "definitions": "The rectangular isometry satisfies the conjugate transpose identity, and its adjoint sandwich expresses the paper’s projected effects in an orthonormal basis of the subspace.",
+      "dependencies": "Orthogonal basis extension identifies the isometries with unitary images of the reference embedding. A basis change conjugates the effects and any parent together.",
+      "hypotheses": "The same dimension pair and fixed POVM family are used for every isometry. A matrix is tested only when its columns are orthonormal.",
+      "nonvacuity": "Coordinate inclusion is an isometry in every admissible pair. Each such test is substantive and normalized compression preserves the identity.",
+      "quantifiers": "The isometry is universally quantified after the family is chosen. Each compressed family has an existential parent under that universal quantifier.",
+      "scope_and_credit": "Equation Three defines the compression and Section Six asks for the incompressible witness. Observation One supplies the case from dimension three to dimension two.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "675d628fc00b678130991896d4457bcb10adf86d19fbf0403e198ebce37201e1",
+  "repository": "lean4human/L4H-20261212-005918-1B73-IncompressibleMeasurementIncompatibilityInEveryDimension",
+  "reviewer_operation": "site-review-z5apnxq5lONLuT3StybaNzVtCYyD8Xr2znEA4z2LvIc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The manuscript includes the entire existence question in the second paragraph of Section Six, the dimension range preceding Equation Three, and the POVM and joint measurability definitions surrounding Equation One. The Lean target quantifies the dimensions first, then the finite family, then every isometry with a separately existential parent. It requires a valid measurement at every setting and excludes a parent on the ambient space. Observation One covers the pair from dimension three to dimension two. The conclusion’s other questions concern distinct mathematical properties.",
+  "source_digest": "ba30d0b3dd360f29b193e3145206826f4ad21f13519329ec202f4b4ae1bbd622",
+  "target_id": "proposition"
+}
